@@ -7,10 +7,14 @@
 <title>404 — Daryl Echeazu</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta name="theme-color" content="#17181c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- The site's own fonts (assets/), like every other page; nothing from Google. -->
 <style>
+  @font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 300 500; font-display: swap;
+    src: url("/assets/9e471853-4ce5-480c-a402-7a56fa726679.woff2") format('woff2'); }
+  @font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 300 500; font-display: swap;
+    src: url("/assets/669116bd-0e8a-445c-a713-2d5d5fd97775.woff2") format('woff2'); }
+  @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("/assets/436b0f88-d8a8-4512-b1b7-ba0a1108326d.woff2") format('woff2'); }
   html, body { margin: 0; height: 100%; }
   body {
     background: oklch(0.13 0.005 260);

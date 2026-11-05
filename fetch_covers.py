@@ -46,6 +46,9 @@ TRAILER_OVERRIDES = {
     "Dragon Ball Z": "Byo4rgMHUM4",   # Crunchyroll Dubs, Season 1 Blu-ray trailer
     "Death Note": "oc0i0F_Q0go",      # VIZ Media, official anime trailer (AniList's blocks embedding)
     "Demon Slayer": "gxM1j64w4fk",    # Aniplex USA, official English dub trailer (AniList's blocks embedding)
+    # AniList has no trailer for these two; the official openings stand in.
+    "Hajime no Ippo": "NWl5glbSCY4",  # Crunchyroll, Opening 1 "Under Star"
+    "Monster": "TsF4h63xwkI",         # Discotek Media, Collection 1 opening from the Blu-ray
 }
 
 
