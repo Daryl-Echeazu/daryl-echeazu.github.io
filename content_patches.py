@@ -277,6 +277,8 @@ LOGIC = [
 ]
 
 # ── Markup: headings, landmarks, keyboard access, contrast ───────────────────
+DARK_META = '<meta name="darkreader-lock">\n<meta name="color-scheme" content="dark">\n'
+
 MARKUP = [
     # Real links: crawlable, and cmd-click / "open in new tab" work.
     ('<a href="#" sc-camel-on-click="{{ t.go }}"', '<a href="{{ t.href }}" sc-camel-on-click="{{ t.go }}"'),
@@ -284,6 +286,11 @@ MARKUP = [
     # Everything relative resolves from the site root, so /about/index.html
     # loads the same assets. (The outer head gets one too, from build.py.)
     ('<head>\n', '<head>\n<base href="/">\n'),
+    # The site is dark already. Dark Reader recolours it anyway (the gold word
+    # goes brown, the nav tint drifts, photos get a vignette) unless told to
+    # stand down: darkreader-lock is its opt-out, color-scheme its auto-detect.
+    ('<meta charset="utf-8">\n<link rel="icon" type="image/png" href="favicon.png">\n',
+     '<meta charset="utf-8">\n%s<link rel="icon" type="image/png" href="favicon.png">\n' % DARK_META),
     # Plain wording in the nav: shouted caps were half of the template look.
     ('["meanwhile", "ABOUT"], ["work", "EXPERIENCE"]', '["meanwhile", "About"], ["work", "Experience"]'),
     ('font-size: {{ navNameFont }};">DARYL ECHEAZU</a>', 'font-size: {{ navNameFont }};">Daryl Echeazu</a>'),

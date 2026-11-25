@@ -981,6 +981,7 @@ def recompress_jpeg(raw, quality, max_edge=None):
 # Root-relative URLs come from a <base href="/"> in both heads.
 ROUTES = [("about", "About"), ("experience", "Experience")]
 BASE_TAG = '<base href="/">'
+DARK_META_OUTER = '<meta name="darkreader-lock">\n  <meta name="color-scheme" content="dark">'
 # Pages that are their own files, not this app: listed in the sitemap only.
 # stacks/index.html is written by fetch_catalogue.py from stacks/anime.json.
 PAGES = ["stacks"]
@@ -1220,6 +1221,15 @@ def main():
             print("base url     : <base href=\"/\"> added")
         else:
             skip("base url     : SKIPPED — no <meta charset> to anchor to")
+
+    # ── Dark Reader opt-out (outer head) ─────────────────────────────────────
+    # The template's head carries the same two metas (content_patches); the
+    # outer head needs them too so the extension stands down before the swap.
+    if DARK_META_OUTER in html[:html.index("</head>")]:
+        print("dark reader  : already present")
+    else:
+        html = html.replace(BASE_TAG, BASE_TAG + "\n  " + DARK_META_OUTER, 1)
+        print("dark reader  : darkreader-lock + color-scheme metas added")
 
     # ── Loose scripts (outer head) ───────────────────────────────────────────
     # Remove whatever an earlier build injected, then insert the current set:
