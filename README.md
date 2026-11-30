@@ -68,6 +68,8 @@ cards in `stacks/index.html`. Commit all three.
 | `fetch_catalogue.py` | Builds `/stacks/` from `stacks/anime.json`: pulls episodes, year, studio, genres, score, cover, banner and trailer from AniList, writes the cards into `stacks/index.html` |
 | `stacks/index.html` | The catalogue page. Hand-written apart from the generated block between the `[catalogue]` markers |
 | `covers/` | Self-hosted cover art, so hovering a spine never waits on a third-party API |
+| `book/index.html` | The booking page. Slots scrub a day over El Capitan; `CAL` at the top of its script takes the Cal.com username + event slug (empty = placeholder hours, requests go out by email) |
+| `relight.py` | Renders that day from the hero photo (`book/day.mp4`, `book/day-small.mp4`): sky mask, per-hour gradient and light, stars. `python3 relight.py stills` for a contact sheet |
 | `*.js` (root) | Loose scripts injected into the page: loading cover, the Valley map, parallax, snap, nav frost, keyboard support, watching.txt |
 | `tasks.json`, `watching.json` | Hand-edited data for DarylOS (public) |
 

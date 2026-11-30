@@ -984,7 +984,7 @@ BASE_TAG = '<base href="/">'
 DARK_META_OUTER = '<meta name="darkreader-lock">\n  <meta name="color-scheme" content="dark">'
 # Pages that are their own files, not this app: listed in the sitemap only.
 # stacks/index.html is written by fetch_catalogue.py from stacks/anime.json.
-PAGES = ["stacks"]
+PAGES = ["stacks", "book"]
 
 # ── Images ───────────────────────────────────────────────────────────────────
 # The hero is served as WebP at the width the screen needs (srcset), with the
@@ -1254,6 +1254,8 @@ def main():
     # content_patches puts <base href="/"> first in the template head; ignore it
     # when checking whether these head patches are already applied.
     html_nobase = html.replace('<head>\\n<base href=\\"/\\">\\n', '<head>\\n')
+    # Likewise the Dark Reader opt-out metas content_patches slots in after charset.
+    html_nobase = html_nobase.replace('<meta name=\\"darkreader-lock\\">\\n<meta name=\\"color-scheme\\" content=\\"dark\\">\\n', '')
     for frm, to in LANG:
         if to in html or to in html_nobase:
             ln += 1
