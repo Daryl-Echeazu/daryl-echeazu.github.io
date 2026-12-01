@@ -136,7 +136,7 @@ HERO = [
     # The booking page (book/index.html) hangs off the same row.
     ('          <a href="mailto:darecheazu@uchicago.edu">Email</a>\n',
      '          <a href="mailto:darecheazu@uchicago.edu">Email</a>\n'
-     '          <a href="/book/">Book a call</a>\n'),
+     '          <a href="/book/">Book a time</a>\n'),
     ('{ label: "Email", href: "mailto:darecheazu@uchicago.edu", target: "", slug: "gmail" },',
      '{ label: "Email", href: "mailto:darecheazu@uchicago.edu", target: "", slug: "gmail" },\n'
      '        { label: "GitHub", href: "' + GITHUB_URL + '", target: "_blank", slug: "github" },'),

@@ -5,275 +5,273 @@
 <meta name="darkreader-lock">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Book a call · Daryl Echeazu</title>
-<meta name="description" content="Thirty minutes with Daryl Echeazu, on Chicago time. Pick a slot and send a request; the valley behind it shows the hour you chose.">
+<title>Book a time · Daryl Echeazu</title>
+<meta name="description" content="Thirty minutes with Daryl Echeazu, on Chicago time. Pick an open time; the request comes to Daryl to accept.">
 <link rel="canonical" href="https://darylecheazu.me/book/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daryl Echeazu">
-<meta property="og:title" content="Book a call · Daryl Echeazu">
+<meta property="og:title" content="Book a time · Daryl Echeazu">
 <meta property="og:description" content="Thirty minutes, on Chicago time.">
 <meta property="og:url" content="https://darylecheazu.me/book/">
 <meta property="og:image" content="https://darylecheazu.me/social-preview.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#17181c">
+<meta name="theme-color" content="#101114">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preload" as="font" type="font/woff2" href="/assets/28de6000-fb20-4248-8373-5d0f6a88ded9.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/9e471853-4ce5-480c-a402-7a56fa726679.woff2" crossorigin>
 <style>
-  @font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 300 500; font-display: swap;
-    src: url("/assets/9e471853-4ce5-480c-a402-7a56fa726679.woff2") format('woff2'); }
-  @font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 300 500; font-display: swap;
-    src: url("/assets/669116bd-0e8a-445c-a713-2d5d5fd97775.woff2") format('woff2'); }
-  @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap;
-    src: url("/assets/28de6000-fb20-4248-8373-5d0f6a88ded9.woff2") format('woff2'); }
-  @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap;
-    src: url("/assets/436b0f88-d8a8-4512-b1b7-ba0a1108326d.woff2") format('woff2'); }
-
   :root {
-    --bg: oklch(0.13 0.005 260);
-    --ink: oklch(0.97 0.003 260);
-    --ink-2: oklch(0.97 0.003 260 / 0.72);
-    --mute: oklch(0.97 0.003 260 / 0.5);
-    --line: oklch(0.97 0.003 260 / 0.14);
-    --gold: oklch(0.78 0.14 78);
-    --serif: 'Newsreader', Georgia, serif;
-    --display: 'Instrument Serif', Georgia, serif;
-    --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --bg: #101114;
+    --ink: #fff;
+    --ink-2: rgba(255,255,255,.62);
+    --ink-3: rgba(255,255,255,.4);
+    --line: rgba(255,255,255,.09);
+    --fill: rgba(255,255,255,.07);
+    --fill-2: rgba(255,255,255,.13);
+    --glass: rgba(18,18,21,.58);
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); color-scheme: dark; }
   body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink);
-    font-family: var(--serif); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    font-family: var(--sans); font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   button, input, textarea { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid rgba(255,255,255,.7); outline-offset: 2px; }
 
-  /* ── The valley ───────────────────────────────────────────────────── */
-  /* One day over El Capitan, 05:00 to 22:00, scrubbed to whatever hour
-     the visitor is pointing at. It sits fixed behind everything; a soft
-     shade keeps the type readable at noon. */
-  .sky { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
-    opacity: 0; transition: opacity .9s ease; z-index: 0; pointer-events: none; }
+  /* ── Chicago, one day, scrubbed to the hour under the pointer ─────── */
+  .sky { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;
+    opacity: 0; transition: opacity 1s ease; z-index: 0; pointer-events: none; }
   .sky.ready { opacity: 1; }
-  .shade { position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background:
-      linear-gradient(to right, oklch(0.1 0.005 260 / 0.62), oklch(0.1 0.005 260 / 0.18) 55%, oklch(0.1 0.005 260 / 0.3)),
-      linear-gradient(to top, oklch(0.1 0.005 260 / 0.7), transparent 45%); }
 
-  /* ── Header: the same nav as the rest of the site ─────────────────── */
-  .nav {
-    position: sticky; top: 0; z-index: 5;
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline;
-    padding: 32px 40px; font-family: var(--serif); font-size: 14px; line-height: 1.6; letter-spacing: .015em;
-    color: oklch(0.97 0.003 260 / 0.92); text-shadow: 0 1px 8px oklch(0 0 0 / 0.4);
-    background: oklch(0.13 0.005 260 / 0.35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  }
-  .nav .name { justify-self: start; font-weight: 500; font-size: 15px; }
-  .nav .tabs { display: flex; gap: 32px; flex-wrap: wrap; justify-content: flex-end; }
-  .nav .tabs a { color: oklch(0.97 0.003 260 / 0.65); border-bottom: 1px solid transparent; padding-bottom: 3px; transition: color .2s ease, border-bottom-color .2s ease; }
-  .nav .tabs a:hover { color: oklch(0.97 0.003 260); border-bottom-color: oklch(0.97 0.003 260 / 0.5); }
-  .nav .tabs .here { color: oklch(0.97 0.003 260); border-bottom-color: oklch(0.97 0.003 260 / 0.9); }
-  @supports (width: calc(100vw / 1280px * 1px)) { .nav { zoom: clamp(1, calc(100vw / 1280px), 1.35); } }
-  @media (max-width: 760px) {
-    .nav { grid-template-columns: auto 1fr; padding: 14px 18px; font-size: 11.5px; zoom: 1.12; }
-    .nav a { white-space: nowrap; }
-    .nav .name { font-size: 12px; }
-    .nav .tabs { gap: 14px; }
-    .nav > span:last-child { display: none; }
-  }
-  @media (max-width: 400px) {
-    .nav { padding-left: 12px; padding-right: 12px; }
-    .nav .tabs { gap: 6px; }
-  }
+  .home { position: fixed; top: 16px; left: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--line); font-size: 12px; font-weight: 500; color: var(--ink); }
+  .home svg { width: 12px; height: 12px; }
 
-  /* ── Stage ────────────────────────────────────────────────────────── */
-  .stage { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
-    gap: 40px 64px; align-items: end; max-width: 1280px; margin: 0 auto;
-    padding: clamp(24px, 6vh, 72px) 40px 48px; min-height: calc(100vh - 110px); min-height: calc(100dvh - 110px); }
-  .eyebrow { margin: 0 0 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-  .clock { margin: 0; font-family: var(--display); font-weight: 400; line-height: .92; letter-spacing: -0.025em;
-    font-size: clamp(96px, 13.5vw, 196px); text-shadow: 0 2px 24px oklch(0 0 0 / 0.45); font-variant-numeric: tabular-nums; }
-  .clock .ampm { font-size: .3em; letter-spacing: 0; margin-left: .18em; vertical-align: .12em; color: var(--ink-2); }
-  .where { margin: 14px 0 0; font-size: 17px; color: var(--ink-2); text-shadow: 0 1px 8px oklch(0 0 0 / 0.45); }
-  .where b { font-weight: 500; color: var(--ink); }
-  .lede { margin: 22px 0 0; max-width: 42ch; font-style: italic; font-size: 17px; color: var(--ink-2); text-shadow: 0 1px 8px oklch(0 0 0 / 0.45); text-wrap: pretty; }
+  /* ── Clock ─────────────────────────────────────────────────────────── */
+  .clock { position: fixed; top: 64px; right: 40px; z-index: 2; text-align: right; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+  .clock .date { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255,255,255,.92); }
+  .clock .time { margin-top: -6px; font-family: var(--display); font-size: 112px; font-weight: 300; line-height: 1.05; letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums; color: #fff; }
+  .clock .city { display: inline-flex; align-items: center; gap: 7px; margin-top: 2px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.85); }
+  .clock .city i { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 10px #30d158; }
 
-  /* ── The panel ────────────────────────────────────────────────────── */
-  /* min-width: 0 so the scrolling day strip can't widen the panel (and, on
-     phones, the layout viewport with it). */
-  .panel { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 22px;
-    background: oklch(0.13 0.005 260 / 0.58); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
-    box-shadow: 0 24px 60px oklch(0 0 0 / 0.35); }
-  .panel h2 { margin: 0 0 14px; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.1; letter-spacing: -0.01em; }
-  .panel h2 small { display: block; margin-top: 4px; font-family: var(--serif); font-size: 13px; color: var(--mute); letter-spacing: .01em; }
-  .days { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; padding: 2px 4px 12px;
-    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
-  .days::-webkit-scrollbar { display: none; }
-  .days button { flex: 0 0 auto; display: grid; justify-items: center; gap: 1px; min-width: 50px; padding: 7px 8px 6px;
-    border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; line-height: 1.15; color: var(--ink-2);
-    transition: background .18s ease, color .18s ease, border-color .18s ease; }
-  .days button .dow { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-  .days button .dom { font-family: var(--display); font-size: 22px; }
-  .days button:hover { background: oklch(0.97 0.003 260 / 0.06); color: var(--ink); }
-  .days button[aria-selected="true"] { color: var(--ink); border-color: oklch(0.97 0.003 260 / 0.28); background: oklch(0.97 0.003 260 / 0.08); }
-  .days button[aria-selected="true"] .dow { color: var(--gold); }
-  .slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 312px; overflow-y: auto; padding: 2px; margin: 0 -2px;
-    scrollbar-width: thin; scrollbar-color: oklch(0.97 0.003 260 / 0.2) transparent;
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
-  .slots button { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 12px;
-    border: 1px solid var(--line); border-radius: 10px; background: oklch(0.97 0.003 260 / 0.03); cursor: pointer;
-    font-family: var(--serif); font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink); text-align: left;
-    transition: background .15s ease, border-color .15s ease, transform .15s ease; }
-  .slots button small { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--mute); }
-  .slots button:hover, .slots button:focus-visible { background: oklch(0.97 0.003 260 / 0.1); border-color: oklch(0.97 0.003 260 / 0.35); }
-  .slots button[aria-pressed="true"] { border-color: var(--gold); background: oklch(0.78 0.14 78 / 0.14); }
-  .slots button[aria-pressed="true"] small { color: var(--gold); }
-  .slots .empty { grid-column: 1 / -1; padding: 28px 8px; text-align: center; font-style: italic; color: var(--mute); }
-  .slots .empty.err { font-style: normal; }
-  .fine { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--mute); }
-  .fine a { color: var(--ink-2); border-bottom: 1px solid var(--line); }
-
-  /* The form slides in where the slots were. */
-  .step[hidden] { display: none; }
-  .back { margin: 0 0 12px; padding: 0; border: 0; background: none; cursor: pointer; font-size: 13px; color: var(--mute); }
+  /* ── The card ──────────────────────────────────────────────────────── */
+  .card { position: fixed; top: 64px; left: 32px; z-index: 2; display: grid; grid-template-columns: 290px 270px;
+    width: 560px; height: min(600px, calc(100vh - 100px)); height: min(600px, calc(100dvh - 100px));
+    border-radius: 18px; border: 1px solid var(--line); background: var(--glass);
+    backdrop-filter: blur(34px) saturate(1.3); -webkit-backdrop-filter: blur(34px) saturate(1.3);
+    box-shadow: 0 30px 80px rgba(0,0,0,.4); overflow: hidden; }
+  .pane { position: relative; display: flex; flex-direction: column; padding: 22px 18px 18px; min-height: 0; }
+  .pane.left { border-right: 1px solid var(--line); }
+  .kicker { font-size: 11px; color: var(--ink-3); }
+  .pane h1 { margin: 2px 0 0; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .sub { margin: 2px 0 0; font-size: 12px; color: var(--ink-2); }
+  .close { position: absolute; top: 14px; right: 12px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent;
+    color: var(--ink-3); cursor: pointer; font-size: 16px; line-height: 1; }
+  .close:hover { background: var(--fill); color: var(--ink); }
+  .back { display: inline-flex; align-items: center; gap: 2px; margin: -6px 0 12px -4px; padding: 2px 4px; border: 0; background: none; cursor: pointer;
+    font-size: 12px; color: var(--ink-2); }
   .back:hover { color: var(--ink); }
-  .chosen { margin: 0 0 16px; padding: 12px 14px; border: 1px solid oklch(0.78 0.14 78 / 0.5); border-radius: 10px; background: oklch(0.78 0.14 78 / 0.1); line-height: 1.4; }
-  .chosen b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: -0.01em; }
-  .chosen span { font-size: 13px; color: var(--ink-2); }
-  .field { display: block; margin: 0 0 10px; }
-  .field span { display: block; margin-bottom: 4px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-  .field input, .field textarea { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
-    background: oklch(0.1 0.005 260 / 0.55); color: var(--ink); font-size: 15px; resize: vertical; }
-  .field input:focus, .field textarea:focus { outline: none; border-color: oklch(0.78 0.14 78 / 0.8); }
-  .go { display: block; width: 100%; margin-top: 14px; padding: 12px 16px; border: 0; border-radius: 10px; cursor: pointer;
-    background: var(--gold); color: oklch(0.2 0.03 78); font-weight: 500; font-size: 15.5px; letter-spacing: .01em;
-    transition: filter .15s ease, transform .15s ease; }
-  .go:hover { filter: brightness(1.06); }
-  .go:active { transform: translateY(1px); }
-  .go[disabled] { opacity: .6; cursor: wait; }
-  .done { text-align: center; padding: 20px 6px 6px; }
-  .done .mark { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--gold); }
-  .done h3 { margin: 12px 0 6px; font-family: var(--display); font-weight: 400; font-size: 26px; }
-  .done p { margin: 0; color: var(--ink-2); }
-  .done .back { margin-top: 18px; }
+  .back svg { width: 12px; height: 12px; }
+
+  /* month */
+  .month { margin-top: 22px; }
+  .month .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 600; }
+  .month .head .nav { display: flex; gap: 2px; }
+  .month .head button { width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+  .month .head button:hover:not([disabled]) { background: var(--fill); color: var(--ink); }
+  .month .head button[disabled] { color: rgba(255,255,255,.18); cursor: default; }
+  .month .head button svg { width: 12px; height: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; text-align: center; }
+  .grid .dow { font-size: 10px; font-weight: 600; letter-spacing: .04em; color: var(--ink-3); padding-bottom: 4px; }
+  .grid button { width: 30px; height: 30px; margin: 0 auto; border: 0; border-radius: 50%; background: transparent; color: var(--ink);
+    font-size: 13px; font-weight: 500; cursor: pointer; font-variant-numeric: tabular-nums; transition: background .12s ease; }
+  .grid button:hover:not([disabled]) { background: var(--fill-2); }
+  .grid button[disabled] { color: rgba(255,255,255,.22); cursor: default; }
+  .grid button[aria-selected="true"] { background: #fff; color: #111; }
+  .grid .today:not([aria-selected="true"]) { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+
+  .cta { margin-top: auto; width: 100%; padding: 11px 14px; border: 0; border-radius: 12px; background: var(--fill-2); color: var(--ink-3);
+    font-size: 13px; font-weight: 600; cursor: default; transition: background .15s ease, color .15s ease; }
+  .cta.on { background: #fff; color: #111; cursor: pointer; }
+  .cta.on:hover { background: #f1f1f3; }
+  .cta[disabled] { opacity: .7; }
+
+  /* timeline */
+  .pane.right .kicker { text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .pane.right h2 { margin: 2px 0 0; font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .pane.right .sub { margin-bottom: 14px; }
+  .timeline { position: relative; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; margin: 0 -18px -18px; padding: 6px 14px 14px 18px; }
+  .timeline::-webkit-scrollbar { display: none; }
+  .rail { position: relative; height: 468px; }           /* 12 hours × 39px */
+  .hour { position: absolute; left: 0; right: 0; height: 39px; }
+  .hour span { position: absolute; left: 0; top: -6px; font-size: 9.5px; font-weight: 500; color: var(--ink-3); }
+  .hour::after { content: ""; position: absolute; left: 40px; right: 0; top: 0; border-top: 1px solid var(--line); }
+  .band { position: absolute; left: 44px; right: 0; border-radius: 6px; background: var(--fill); transition: background .12s ease; }
+  .band.hot { background: var(--fill-2); }
+  .band.picked { background: #fff; color: #111; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .cursor { position: absolute; left: 44px; right: 0; height: 0; border-top: 1px solid rgba(255,255,255,.7); pointer-events: none; opacity: 0; }
+  .cursor.on { opacity: 1; }
+  .cursor b { position: absolute; right: 0; top: -22px; padding: 2px 6px; border-radius: 6px; background: #fff; color: #111; font-size: 10px; font-weight: 600; white-space: nowrap; }
+  .empty { padding: 30px 0; text-align: center; font-size: 12px; color: var(--ink-3); }
+  .empty a { color: var(--ink-2); border-bottom: 1px solid var(--line); }
+
+  /* details */
+  .rows { margin-top: 18px; border-top: 1px solid var(--line); }
+  .row { display: flex; justify-content: space-between; padding: 9px 2px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .row span:first-child { color: var(--ink-2); }
+  .row span:last-child { font-weight: 500; }
+  .fields { margin-top: 14px; border-radius: 12px; background: rgba(0,0,0,.28); border: 1px solid var(--line); }
+  .fields input, .fields textarea { display: block; width: 100%; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font-size: 13px; resize: none; }
+  .fields textarea { border-bottom: 0; min-height: 72px; }
+  .fields ::placeholder { color: var(--ink-3); }
+  .fields input:focus, .fields textarea:focus { outline: none; background: rgba(255,255,255,.04); }
+  .fine { margin: 12px 0 0; font-size: 11px; line-height: 1.45; color: var(--ink-3); }
+  .fine a { color: var(--ink-2); }
+  .done { margin-top: 26px; }
+  .done .mark { width: 34px; height: 34px; border-radius: 50%; background: #30d158; color: #06240f; display: grid; place-items: center; font-weight: 700; }
+  .done h2 { margin: 14px 0 4px; font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .done p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+  [hidden] { display: none !important; }
 
   @media (max-width: 900px) {
-    .stage { grid-template-columns: 1fr; align-items: start; gap: 28px; padding: 24px 20px 40px; min-height: 0; }
-    .clock { font-size: clamp(72px, 22vw, 120px); }
-    .where, .lede { font-size: 15px; }
-    .lede { margin-top: 14px; }
-    .panel { padding: 16px 16px 18px; }
-    .slots { max-height: none; mask-image: none; -webkit-mask-image: none; }
-    .shade { background: linear-gradient(to top, oklch(0.1 0.005 260 / 0.85) 30%, oklch(0.1 0.005 260 / 0.35)); }
+    .clock { position: relative; top: auto; right: auto; z-index: 2; padding: 64px 20px 0; text-align: left; }
+    .clock .time { font-size: 72px; margin-top: -2px; }
+    .clock .date { font-size: 14px; }
+    .card { position: relative; top: auto; left: auto; width: auto; height: auto; margin: 20px 12px 24px; grid-template-columns: 1fr; }
+    .pane.left { border-right: 0; border-bottom: 1px solid var(--line); }
+    .cta { margin-top: 18px; }
+    .timeline { overflow: visible; margin-bottom: 0; }
+    body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(16,17,20,.1), rgba(16,17,20,.55) 40%); }
+    .card { z-index: 2; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .sky, .days button, .slots button, .go { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .sky { transition: none; } }
 </style>
 </head>
 <body>
 
 <video class="sky" id="sky" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-<div class="shade" aria-hidden="true"></div>
 
-<nav class="nav" aria-label="Primary">
-  <a class="name" href="/">Daryl Echeazu</a>
-  <span class="tabs">
-    <a href="/about/">About</a>
-    <a href="/experience/">Experience</a>
-    <a href="/stacks/">The Stacks</a>
-  </span>
-  <span></span>
-</nav>
+<a class="home" href="/"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Home</a>
 
-<main class="stage">
-  <section class="clock-side" aria-label="Time">
-    <p class="eyebrow">Book a call</p>
-    <p class="clock" id="clock"><span class="hm">--:--</span><span class="ampm"></span></p>
-    <p class="where"><b id="when">Right now</b> · Chicago</p>
-    <p class="lede">Thirty minutes, on Chicago time. Hover a slot to see the valley at that hour; pick one and the request comes to me to accept.</p>
-  </section>
+<div class="clock" aria-live="polite">
+  <div class="date" id="c-date">—</div>
+  <div class="time" id="c-time">--:--</div>
+  <div class="city"><i></i>Chicago</div>
+</div>
 
-  <section class="panel" aria-label="Pick a time">
-    <div class="step" id="step-pick">
-      <h2>Pick a time <small id="tzhint"></small></h2>
-      <div class="days" id="days" role="tablist" aria-label="Day"></div>
-      <div class="slots" id="slots" aria-label="Times"></div>
-      <p class="fine">Requests are pending until I accept them; a calendar invite follows.</p>
+<section class="card" aria-label="Book a time">
+  <div class="pane left">
+    <div id="step-pick">
+      <div class="kicker">30 min · Video call</div>
+      <h1>Book a time</h1>
+      <p class="sub">Pick an open time.</p>
+      <div class="month">
+        <div class="head">
+          <span id="m-label"></span>
+          <span class="nav">
+            <button type="button" id="m-prev" aria-label="Previous month"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button>
+            <button type="button" id="m-next" aria-label="Next month"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+          </span>
+        </div>
+        <div class="grid" id="grid" role="grid"></div>
+      </div>
     </div>
 
-    <form class="step" id="step-form" hidden novalidate>
-      <button type="button" class="back" id="back">← Other times</button>
-      <p class="chosen" id="chosen"></p>
-      <label class="field"><span>Name</span><input name="name" required autocomplete="name"></label>
-      <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
-      <label class="field"><span>What it’s about</span><textarea name="note" rows="3" placeholder="A line or two is plenty."></textarea></label>
-      <button class="go" type="submit">Request this time</button>
-      <p class="fine" id="form-fine">You’ll hear back once I’ve accepted. If anything goes wrong, <a href="mailto:darecheazu@uchicago.edu">email me</a> instead.</p>
+    <form id="step-form" hidden novalidate>
+      <button type="button" class="back" id="back"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Back</button>
+      <div class="kicker">30 min · Video call</div>
+      <h1>Your details</h1>
+      <div class="rows">
+        <div class="row"><span>Date</span><span id="f-date"></span></div>
+        <div class="row"><span>Time</span><span id="f-time"></span></div>
+      </div>
+      <div class="fields">
+        <input name="name" placeholder="Name" required autocomplete="name">
+        <input name="email" type="email" placeholder="Email" required autocomplete="email">
+        <textarea name="note" placeholder="What would you like to talk about? (optional)"></textarea>
+      </div>
     </form>
 
-    <div class="step done" id="step-done" hidden>
-      <div class="mark">✓</div>
-      <h3 id="done-title">Requested</h3>
-      <p id="done-text"></p>
-      <button type="button" class="back" id="again">Pick another time</button>
+    <div id="step-done" hidden>
+      <div class="done">
+        <div class="mark">✓</div>
+        <h2 id="d-title">Requested</h2>
+        <p id="d-text"></p>
+      </div>
     </div>
-  </section>
-</main>
+
+    <button type="button" class="cta" id="cta">Pick a time</button>
+    <p class="fine" id="fine">Requests stay pending until Daryl accepts them; the invite follows.</p>
+  </div>
+
+  <div class="pane right">
+    <button type="button" class="close" id="close" aria-label="Close">×</button>
+    <div class="kicker" id="d-dow"></div>
+    <h2 id="d-day"></h2>
+    <p class="sub" id="d-count"></p>
+    <div class="timeline" id="timeline">
+      <div class="rail" id="rail"></div>
+    </div>
+  </div>
+</section>
 
 <script>
 (function () {
   "use strict";
   // ── Settings ──────────────────────────────────────────────────────────
-  // Fill in the Cal.com username and event slug and the page switches from
-  // the placeholder calendar to live availability + real bookings. Empty,
-  // it shows weekday working hours and hands the request to email.
+  // Put the Cal.com username and event slug here and the page switches from
+  // placeholder working hours to live availability and real bookings.
   var CAL = { username: "", eventTypeSlug: "", minutes: 30 };
   var TZ = "America/Chicago";
   var EMAIL = "darecheazu@uchicago.edu";
-  var HOURS = [9, 17];                 // placeholder working hours, Chicago
-  var DAY_START = 5, DAY_END = 22, SEC_PER_HOUR = 1.25;   // how the clip maps to the clock
-  var DAYS_AHEAD = 14;
+  var HOURS = [9, 17];                              // placeholder hours, Chicago
+  var RAIL = [8, 20], PX_PER_HOUR = 39;             // the timeline shows 8 AM – 8 PM
+  // The clip: Chicago from the lakefront, day -> late afternoon -> dusk -> night.
+  // hour -> seconds, piecewise linear between these.
+  var KEYS = [[6, 0], [12, 7.0], [16, 23.3], [17.5, 36.5], [20, 41.4]];
+  var DAYS_AHEAD = 60;
 
   var $ = function (id) { return document.getElementById(id); };
-  var sky = $("sky"), clockHM = document.querySelector("#clock .hm"), clockAP = document.querySelector("#clock .ampm");
-  var whenEl = $("when"), daysEl = $("days"), slotsEl = $("slots"), tzhint = $("tzhint");
-  var stepPick = $("step-pick"), stepForm = $("step-form"), stepDone = $("step-done"), chosenEl = $("chosen");
-  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var visitorTZ = (Intl.DateTimeFormat().resolvedOptions().timeZone || TZ);
+  var sky = $("sky"), reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var visitorTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || TZ;
+  var live = !!(CAL.username && CAL.eventTypeSlug);
 
-  // ── Time helpers (everything is reasoned about in Chicago) ────────────
+  // ── Time helpers, all in Chicago ──────────────────────────────────────
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   function parts(d, tz) {
     var p = {};
-    new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", weekday: "short", month: "short", day: "numeric",
-      year: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", weekday: "long", month: "numeric", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric" })
+      .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
     return p;
   }
-  function hourIn(d, tz) { var p = parts(d, tz); return (+p.hour) + (+p.minute) / 60; }
-  function ymd(d, tz) { var p = parts(d, tz); return p.year + "-" + String(new Date(p.month + " 1 2000").getMonth() + 1).padStart(2, "0") + "-" + String(p.day).padStart(2, "0"); }
-  // The instant of "YYYY-MM-DD at h:m" in a zone.
-  function zoned(dateStr, h, m, tz) {
-    var y = +dateStr.slice(0, 4), mo = +dateStr.slice(5, 7) - 1, d = +dateStr.slice(8, 10);
-    var guess = Date.UTC(y, mo, d, h, m);
-    var p = parts(new Date(guess), tz);
-    var asIf = Date.UTC(+p.year, new Date(p.month + " 1 2000").getMonth(), +p.day, +p.hour, +p.minute);
+  function hourIn(d, tz) { var p = parts(d, tz); return (+p.hour % 24) + (+p.minute) / 60; }
+  function key(y, m, d) { return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+  function ymd(d, tz) { var p = parts(d, tz); return key(+p.year, +p.month - 1, +p.day); }
+  function zoned(k, h, mi, tz) {                 // the instant of "k at h:mi" in tz
+    var y = +k.slice(0, 4), mo = +k.slice(5, 7) - 1, d = +k.slice(8, 10);
+    var guess = Date.UTC(y, mo, d, h, mi), p = parts(new Date(guess), tz);
+    var asIf = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute);
     return new Date(guess - (asIf - guess));
   }
-  function fmtTime(d, tz) {
-    return new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }).format(d);
-  }
-  function fmtDay(d, tz, long) {
-    return new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: long ? "long" : "short", month: long ? "long" : "short", day: "numeric" }).format(d);
-  }
-  function city(tz) { return (tz.split("/").pop() || tz).replace(/_/g, " "); }
+  function fmtTime(d, tz) { return new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }).format(d); }
+  function fmtHour(h) { var hh = h % 12 || 12; return hh + " " + (h < 12 ? "AM" : "PM"); }
+  function fmt(d, tz, opts) { return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: tz }, opts)).format(d); }
+  function tzAbbr(d, tz) { var m = /\b([A-Z]{2,5})$/.exec(fmt(d, tz, { timeZoneName: "short", hour: "numeric" })); return m ? m[1] : ""; }
 
-  // ── The valley: scrub the clip to an hour ─────────────────────────────
+  // ── The valley of skyscrapers: seek to an hour ────────────────────────
   var target = null, current = null, raf = 0, ready = false;
   function tOf(hour) {
-    var h = Math.min(DAY_END, Math.max(DAY_START, hour));
-    var t = (h - DAY_START) * SEC_PER_HOUR;
-    var dur = sky.duration || ((DAY_END - DAY_START) * SEC_PER_HOUR);
+    var k = KEYS, t;
+    if (hour <= k[0][0]) t = k[0][1];
+    else if (hour >= k[k.length - 1][0]) t = k[k.length - 1][1];
+    else for (var i = 0; i < k.length - 1; i++) if (hour >= k[i][0] && hour <= k[i + 1][0]) {
+      t = k[i][1] + (k[i + 1][1] - k[i][1]) * (hour - k[i][0]) / (k[i + 1][0] - k[i][0]); break;
+    }
+    var dur = sky.duration || k[k.length - 1][1];
     return Math.min(t, dur - 0.06);
   }
   function scrub(hour) {
@@ -285,134 +283,184 @@
     raf = 0;
     var d = target - current;
     if (Math.abs(d) < 0.015) { current = target; if (!sky.seeking) sky.currentTime = current; return; }
-    current += d * 0.16;
+    current += d * 0.14;
     if (!sky.seeking) sky.currentTime = current;
     raf = requestAnimationFrame(step);
   }
   sky.addEventListener("seeked", function () { if (!ready) { ready = true; sky.classList.add("ready"); } });
-  sky.addEventListener("loadedmetadata", function () { if (target !== null) { current = null; scrub(shownHour()); } });
-  var src = innerWidth > 900 ? "/book/day.mp4" : "/book/day-small.mp4";
-  sky.src = src; sky.load();
+  sky.addEventListener("loadedmetadata", function () { current = null; scrub(shownHour()); });
+  sky.src = innerWidth > 900 ? "/book/chicago.mp4" : "/book/chicago-small.mp4"; sky.load();
 
-  // ── The clock ─────────────────────────────────────────────────────────
-  var hovered = null, picked = null, selectedDay = null;
-  function shownHour() {
+  // ── Clock ─────────────────────────────────────────────────────────────
+  var hovered = null, picked = null, selectedDay = null, view = null;   // view = {y, m}
+  function shownHour() { return hourIn(hovered || picked || new Date(), TZ); }
+  function refreshClock() {
     var d = hovered || picked || new Date();
-    return hourIn(d, TZ);
-  }
-  function showClock(d, label) {
-    var t = fmtTime(d, TZ).split(" ");
-    clockHM.textContent = t[0]; clockAP.textContent = t[1] || "";
-    whenEl.textContent = label;
+    $("c-date").textContent = fmt(d, TZ, { weekday: "long", month: "long", day: "numeric" });
+    $("c-time").textContent = fmtTime(d, TZ).replace(/ [AP]M$/, "");
     scrub(hourIn(d, TZ));
   }
-  function refreshClock() {
-    if (hovered) showClock(hovered, fmtDay(hovered, TZ, true));
-    else if (picked) showClock(picked, fmtDay(picked, TZ, true));
-    else showClock(new Date(), "Right now");
-  }
-  setInterval(function () { if (!hovered && !picked) refreshClock(); }, 15000);
+  setInterval(function () { if (!hovered && !picked) refreshClock(); }, 10000);
 
-  // ── Days + slots ──────────────────────────────────────────────────────
-  var live = !!(CAL.username && CAL.eventTypeSlug);
-  var slotCache = {};
-  if (visitorTZ !== TZ) tzhint.textContent = "Times are Chicago’s; yours in " + city(visitorTZ) + " shown beside each.";
-  else tzhint.textContent = "Central time.";
-
-  function dayList() {
-    var out = [], d = new Date(), seen = 0;
-    d.setDate(d.getDate() + 1);
-    while (out.length < 10 && seen < DAYS_AHEAD + 7) {
-      var key = ymd(d, TZ), dow = parts(d, TZ).weekday;
-      if (dow !== "Sat" && dow !== "Sun") out.push({ key: key, dow: dow, dom: parts(d, TZ).day, date: zoned(key, 12, 0, TZ) });
-      d.setDate(d.getDate() + 1); seen++;
-    }
-    return out;
+  // ── Month grid ────────────────────────────────────────────────────────
+  var todayKey = ymd(new Date(), TZ), lastKey = ymd(new Date(Date.now() + DAYS_AHEAD * 864e5), TZ);
+  function openDay(k) {                         // placeholder: weekdays only
+    if (k <= todayKey || k > lastKey) return false;
+    var dow = new Date(k + "T12:00:00Z").getUTCDay();
+    return dow !== 0 && dow !== 6;
   }
-  function placeholderSlots(key) {
+  function renderMonth() {
+    var y = view.y, m = view.m, first = new Date(Date.UTC(y, m, 1)).getUTCDay(), n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    $("m-label").textContent = MONTHS[m] + " " + y;
+    var cur = todayKey.slice(0, 7), vk = key(y, m, 1).slice(0, 7), lk = lastKey.slice(0, 7);
+    $("m-prev").disabled = vk <= cur; $("m-next").disabled = vk >= lk;
+    var g = $("grid"); g.innerHTML = "";
+    ["SUN","MON","TUE","WED","THU","FRI","SAT"].forEach(function (s) { var e = document.createElement("div"); e.className = "dow"; e.textContent = s; g.appendChild(e); });
+    for (var i = 0; i < first; i++) g.appendChild(document.createElement("div"));
+    for (var d = 1; d <= n; d++) (function (d) {
+      var k = key(y, m, d), b = document.createElement("button");
+      b.type = "button"; b.textContent = d; b.setAttribute("role", "gridcell");
+      if (k === todayKey) b.classList.add("today");
+      if (!openDay(k)) b.disabled = true;
+      b.setAttribute("aria-selected", k === selectedDay ? "true" : "false");
+      b.addEventListener("click", function () { selectDay(k); });
+      g.appendChild(b);
+    })(d);
+  }
+  $("m-prev").addEventListener("click", function () { view.m--; if (view.m < 0) { view.m = 11; view.y--; } renderMonth(); });
+  $("m-next").addEventListener("click", function () { view.m++; if (view.m > 11) { view.m = 0; view.y++; } renderMonth(); });
+
+  // ── Slots + timeline ──────────────────────────────────────────────────
+  var slotCache = {}, slots = [];
+  function placeholderSlots(k) {
     var out = [];
-    for (var h = HOURS[0]; h < HOURS[1]; h += 0.5) out.push(zoned(key, Math.floor(h), (h % 1) * 60, TZ));
+    for (var h = HOURS[0]; h < HOURS[1]; h += CAL.minutes / 60) out.push(zoned(k, Math.floor(h), Math.round((h % 1) * 60), TZ));
     return out;
   }
-  function fetchSlots(key) {
-    if (slotCache[key]) return Promise.resolve(slotCache[key]);
-    if (!live) return Promise.resolve(slotCache[key] = placeholderSlots(key));
+  function fetchSlots(k) {
+    if (slotCache[k]) return Promise.resolve(slotCache[k]);
+    if (!live) return Promise.resolve(slotCache[k] = openDay(k) ? placeholderSlots(k) : []);
     var u = "https://api.cal.com/v2/slots?username=" + encodeURIComponent(CAL.username) + "&eventTypeSlug=" + encodeURIComponent(CAL.eventTypeSlug) +
-      "&start=" + key + "&end=" + key + "&timeZone=" + encodeURIComponent(TZ);
-    return fetch(u, { headers: { "cal-api-version": "2024-09-04" } }).then(function (r) { return r.json(); }).then(function (j) {
-      var arr = (j.data && j.data[key]) || [];
-      return (slotCache[key] = arr.map(function (s) { return new Date(s.start); }));
-    });
+      "&start=" + k + "&end=" + k + "&timeZone=" + encodeURIComponent(TZ);
+    return fetch(u, { headers: { "cal-api-version": "2024-09-04" } }).then(function (r) { return r.json(); })
+      .then(function (j) { return (slotCache[k] = ((j.data && j.data[k]) || []).map(function (s) { return new Date(s.start); })); });
   }
-  function renderDays() {
-    var days = dayList();
-    daysEl.innerHTML = "";
-    days.forEach(function (d, i) {
-      var b = document.createElement("button");
-      b.type = "button"; b.setAttribute("role", "tab"); b.dataset.key = d.key;
-      b.innerHTML = '<span class="dow">' + d.dow + '</span><span class="dom">' + d.dom + '</span>';
-      b.addEventListener("click", function () { selectDay(d.key); });
-      daysEl.appendChild(b);
-    });
-    selectDay(days[0].key);
-  }
-  function selectDay(key) {
-    selectedDay = key;
-    Array.prototype.forEach.call(daysEl.children, function (b) { b.setAttribute("aria-selected", b.dataset.key === key ? "true" : "false"); });
-    slotsEl.innerHTML = '<p class="empty">Looking…</p>';
-    fetchSlots(key).then(function (list) {
-      if (selectedDay !== key) return;
-      slotsEl.innerHTML = "";
-      if (!list.length) { slotsEl.innerHTML = '<p class="empty">Nothing open that day.</p>'; return; }
-      list.forEach(function (d) {
-        var b = document.createElement("button");
-        b.type = "button"; b.setAttribute("aria-pressed", picked && +picked === +d ? "true" : "false");
-        b.innerHTML = fmtTime(d, TZ) + (visitorTZ !== TZ ? "<small>" + fmtTime(d, visitorTZ) + "</small>" : "");
-        b.addEventListener("mouseenter", function () { hovered = d; refreshClock(); });
-        b.addEventListener("focus", function () { hovered = d; refreshClock(); });
-        b.addEventListener("mouseleave", function () { hovered = null; refreshClock(); });
-        b.addEventListener("blur", function () { hovered = null; refreshClock(); });
-        b.addEventListener("click", function () { pick(d); });
-        slotsEl.appendChild(b);
-      });
+  function yOf(d) { return (hourIn(d, TZ) - RAIL[0]) * PX_PER_HOUR; }
+  function selectDay(k) {
+    selectedDay = k; picked = null; hovered = null; setCta();
+    renderMonth();
+    var noon = zoned(k, 12, 0, TZ);
+    $("d-dow").textContent = fmt(noon, TZ, { weekday: "long" });
+    $("d-day").textContent = fmt(noon, TZ, { month: "long", day: "numeric" });
+    $("d-count").textContent = "Looking…";
+    fetchSlots(k).then(function (list) {
+      if (selectedDay !== k) return;
+      slots = list;
+      $("d-count").textContent = list.length ? list.length + " time" + (list.length === 1 ? "" : "s") + " available" : "No open times";
+      renderRail();
     }, function () {
-      slotsEl.innerHTML = '<p class="empty err">Couldn’t reach the calendar. <a href="mailto:' + EMAIL + '">Email me</a> and we’ll sort a time.</p>';
+      slots = []; $("d-count").textContent = "Couldn’t reach the calendar"; renderRail();
+    });
+    refreshClock();
+  }
+  var rail = $("rail"), tl = $("timeline");
+  function renderRail() {
+    rail.innerHTML = "";
+    rail.style.height = (RAIL[1] - RAIL[0]) * PX_PER_HOUR + "px";
+    for (var h = RAIL[0]; h <= RAIL[1]; h++) {
+      var e = document.createElement("div"); e.className = "hour"; e.style.top = (h - RAIL[0]) * PX_PER_HOUR + "px";
+      e.innerHTML = "<span>" + fmtHour(h) + "</span>"; rail.appendChild(e);
+    }
+    slots.forEach(function (d, i) {
+      var b = document.createElement("div"); b.className = "band"; b.dataset.i = i;
+      b.style.top = (yOf(d) + 2) + "px"; b.style.height = (CAL.minutes / 60 * PX_PER_HOUR - 4) + "px";
+      rail.appendChild(b);
+    });
+    var c = document.createElement("div"); c.className = "cursor"; c.id = "cursor"; c.innerHTML = "<b></b>"; rail.appendChild(c);
+    if (!slots.length) { var m = document.createElement("div"); m.className = "empty"; m.innerHTML = "Nothing open that day."; rail.appendChild(m); }
+    paintPicked();
+  }
+  function slotAt(y) {                          // the slot under a rail y, if any
+    for (var i = 0; i < slots.length; i++) { var top = yOf(slots[i]); if (y >= top && y < top + CAL.minutes / 60 * PX_PER_HOUR) return i; }
+    return -1;
+  }
+  function paintPicked() {
+    Array.prototype.forEach.call(rail.querySelectorAll(".band"), function (b) {
+      var d = slots[+b.dataset.i], on = picked && +d === +picked;
+      b.classList.toggle("picked", !!on);
+      b.textContent = on ? fmtTime(d, TZ) + " – " + fmtTime(new Date(+d + CAL.minutes * 6e4), TZ) : "";
     });
   }
-  function pick(d) {
-    picked = d; hovered = null;
-    Array.prototype.forEach.call(slotsEl.children, function (b) { b.setAttribute("aria-pressed", "false"); });
-    chosenEl.innerHTML = "<b>" + fmtDay(d, TZ, true) + " · " + fmtTime(d, TZ) + "</b><span>" + CAL.minutes + " minutes, Chicago" +
-      (visitorTZ !== TZ ? " · " + fmtTime(d, visitorTZ) + " in " + city(visitorTZ) : "") + "</span>";
-    stepPick.hidden = true; stepForm.hidden = false; stepDone.hidden = true;
+  function railY(ev) { var r = rail.getBoundingClientRect(); return ev.clientY - r.top; }
+  rail.addEventListener("mousemove", function (ev) {
+    var y = railY(ev), q = Math.round((y / PX_PER_HOUR) * 4) / 4;              // quarter hours
+    var h = RAIL[0] + q, i = slotAt(y);
+    if (h < RAIL[0] || h > RAIL[1]) return;
+    var c = $("cursor"); c.classList.toggle("on", !(i >= 0 && picked && +slots[i] === +picked)); c.style.top = (q * PX_PER_HOUR) + "px";
+    c.firstChild.textContent = fmtHour(Math.floor(h)).replace(/ /, ":" + String(Math.round((h % 1) * 60)).padStart(2, "0") + " ");
+    Array.prototype.forEach.call(rail.querySelectorAll(".band"), function (b) { b.classList.toggle("hot", +b.dataset.i === i); });
+    rail.style.cursor = i >= 0 ? "pointer" : "default";
+    hovered = i >= 0 ? slots[i] : zoned(selectedDay, Math.floor(h), Math.round((h % 1) * 60), TZ);
     refreshClock();
-    if (innerWidth <= 900) document.querySelector(".panel").scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
-    else stepForm.querySelector("input[name=name]").focus({ preventScroll: true });
-  }
-  function back() {
-    picked = null; hovered = null;
-    stepPick.hidden = false; stepForm.hidden = true; stepDone.hidden = true;
+  });
+  rail.addEventListener("mouseleave", function () {
+    $("cursor").classList.remove("on"); hovered = null;
+    Array.prototype.forEach.call(rail.querySelectorAll(".band.hot"), function (b) { b.classList.remove("hot"); });
     refreshClock();
-  }
-  $("back").addEventListener("click", back);
-  $("again").addEventListener("click", function () { stepForm.reset(); back(); });
+  });
+  rail.addEventListener("click", function (ev) {
+    var i = slotAt(railY(ev)); if (i < 0) return;
+    picked = slots[i]; hovered = null; paintPicked(); setCta(); refreshClock();
+    if (innerWidth <= 900) $("cta").scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
+  });
+  // keyboard: the bands are reachable through the CTA flow; keep a simple
+  // fallback so a keyboard user can still pick by arrow keys.
+  tl.tabIndex = 0;
+  tl.addEventListener("keydown", function (ev) {
+    if (!slots.length) return;
+    var i = picked ? slots.findIndex(function (d) { return +d === +picked; }) : -1;
+    if (ev.key === "ArrowDown") i = Math.min(slots.length - 1, i + 1);
+    else if (ev.key === "ArrowUp") i = Math.max(0, i - 1);
+    else return;
+    ev.preventDefault(); picked = slots[i]; paintPicked(); setCta(); refreshClock();
+  });
 
-  // ── Sending ───────────────────────────────────────────────────────────
-  stepForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var f = new FormData(stepForm), name = String(f.get("name") || "").trim(), email = String(f.get("email") || "").trim(), note = String(f.get("note") || "").trim();
-    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { stepForm.reportValidity(); return; }
-    var go = stepForm.querySelector(".go"); go.disabled = true;
-    var when = fmtDay(picked, TZ, true) + " at " + fmtTime(picked, TZ) + " Chicago";
-    function done(title, text) {
-      go.disabled = false;
-      $("done-title").textContent = title; $("done-text").textContent = text;
-      stepForm.hidden = true; stepDone.hidden = false;
-    }
+  // ── Steps ─────────────────────────────────────────────────────────────
+  var stage = "pick";
+  var cta = $("cta"), form = $("step-form");
+  function setCta() {
+    if (stage === "pick") { cta.textContent = "Pick a time"; cta.classList.toggle("on", !!picked); cta.disabled = false; }
+    else if (stage === "form") { cta.textContent = "Confirm"; cta.classList.add("on"); }
+    else { cta.textContent = "Book another"; cta.classList.add("on"); }
+  }
+  function show(s) {
+    stage = s;
+    $("step-pick").hidden = s !== "pick"; form.hidden = s !== "form"; $("step-done").hidden = s !== "done";
+    $("fine").hidden = s === "done";
+    setCta();
+  }
+  cta.addEventListener("click", function () {
+    if (stage === "pick") {
+      if (!picked) return;
+      $("f-date").textContent = fmt(picked, TZ, { weekday: "short", month: "short", day: "numeric" });
+      $("f-time").textContent = fmtTime(picked, TZ) + " " + tzAbbr(picked, TZ) + (visitorTZ !== TZ ? " · " + fmtTime(picked, visitorTZ) + " for you" : "");
+      show("form"); form.querySelector("input[name=name]").focus({ preventScroll: true });
+    } else if (stage === "form") form.requestSubmit ? form.requestSubmit() : submit();
+    else { form.reset(); picked = null; paintPicked(); show("pick"); refreshClock(); }
+  });
+  $("back").addEventListener("click", function () { show("pick"); });
+  $("close").addEventListener("click", function () { location.href = "/"; });
+  form.addEventListener("submit", function (e) { e.preventDefault(); submit(); });
+  function submit() {
+    var f = new FormData(form), name = String(f.get("name") || "").trim(), email = String(f.get("email") || "").trim(), note = String(f.get("note") || "").trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { form.reportValidity(); return; }
+    cta.disabled = true;
+    var when = fmt(picked, TZ, { weekday: "long", month: "long", day: "numeric" }) + " at " + fmtTime(picked, TZ) + " " + tzAbbr(picked, TZ);
+    function done(title, text) { cta.disabled = false; $("d-title").textContent = title; $("d-text").textContent = text; show("done"); }
     function byMail() {
       location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Call request · " + when) +
         "&body=" + encodeURIComponent(name + " (" + email + ")\n\n" + when + "\n\n" + note);
-      done("Handed to your mail app", "Send that note and I’ll reply with an invite for " + when + ".");
+      done("Handed to your mail app", "Send that note and Daryl will reply with an invite for " + when + ".");
     }
     if (!live) return byMail();
     fetch("https://api.cal.com/v2/bookings", {
@@ -423,11 +471,15 @@
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
       if (!res.ok) throw res;
       slotCache = {};
-      done("Requested", when + ". It stays pending until I accept; the invite goes to " + email + ".");
+      done("Requested", when + ". It stays pending until Daryl accepts; the invite goes to " + email + ".");
     }).catch(function () { byMail(); });
-  });
+  }
 
-  renderDays();
+  // ── Go ────────────────────────────────────────────────────────────────
+  var start = new Date(Date.now() + 864e5), sk = ymd(start, TZ), tries = 0;
+  while (!openDay(sk) && tries++ < 10) { start = new Date(+start + 864e5); sk = ymd(start, TZ); }
+  view = { y: +sk.slice(0, 4), m: +sk.slice(5, 7) - 1 };
+  selectDay(sk);
   refreshClock();
 })();
 </script>
