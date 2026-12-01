@@ -50,7 +50,7 @@
   .home svg { width: 12px; height: 12px; }
 
   /* ── Clock ─────────────────────────────────────────────────────────── */
-  .clock { position: fixed; top: 64px; right: 40px; z-index: 2; text-align: right; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+  .clock { position: fixed; top: 64px; right: 40px; z-index: 2; text-align: right; text-shadow: 0 1px 2px rgba(0,0,0,.25), 0 2px 24px rgba(0,0,0,.45), 0 0 80px rgba(0,0,0,.35); }
   .clock .date { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255,255,255,.92); }
   .clock .time { margin-top: -6px; font-family: var(--display); font-size: 112px; font-weight: 300; line-height: 1.05; letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums; color: #fff; }
@@ -230,9 +230,11 @@
   var EMAIL = "darecheazu@uchicago.edu";
   var HOURS = [9, 17];                              // placeholder hours, Chicago
   var RAIL = [8, 20], PX_PER_HOUR = 39;             // the timeline shows 8 AM – 8 PM
-  // The clip: Chicago from the lakefront, day -> late afternoon -> dusk -> night.
-  // hour -> seconds, piecewise linear between these.
-  var KEYS = [[6, 0], [12, 7.0], [16, 23.3], [17.5, 36.5], [20, 41.4]];
+  // The clip is a real night-to-day timelapse of the skyline (17 s). The
+  // morning runs forward through it and the evening runs back out, so one
+  // sunrise stands in for the whole day. hour -> seconds, piecewise linear.
+  var KEYS = [[5, 0], [6, 1.5], [7, 3.4], [8, 6], [9.5, 9], [12, 15], [13.5, 17.2],
+              [15, 15], [16, 11], [16.5, 9], [17.25, 6], [18, 3.4], [19, 1.5], [20, 0]];
   var DAYS_AHEAD = 60;
 
   var $ = function (id) { return document.getElementById(id); };

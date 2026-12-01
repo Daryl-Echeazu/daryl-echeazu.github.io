@@ -69,7 +69,7 @@ cards in `stacks/index.html`. Commit all three.
 | `stacks/index.html` | The catalogue page. Hand-written apart from the generated block between the `[catalogue]` markers |
 | `covers/` | Self-hosted cover art, so hovering a spine never waits on a third-party API |
 | `book/index.html` | The booking page. Hovering the timeline scrubs a day over the Chicago skyline; `CAL` at the top of its script takes the Cal.com username + event slug (empty = placeholder weekday hours, requests go out by email) |
-| `book/chicago.mp4`, `book/chicago-small.mp4` | That day: three Mixkit clips of the skyline from the lakefront (day, late afternoon, dusk; Mixkit licence, no attribution needed) dissolved together, plus the dusk's last frame dimmed for night. 12 fps, keyframe every half second so seeking is instant. The hour→second map is `KEYS` in the page |
+| `book/chicago.mp4`, `book/chicago-small.mp4` | That day: a real night-to-sunrise timelapse of the skyline (Pixabay 30643 / Pexels 3207511 by bk_advtravlr; both licences free, no attribution needed), fades trimmed, 24 fps. The morning plays forward through it and the evening plays back out; the hour→second map is `KEYS` in the page. 1080p with a keyframe every second for desktops, 720p for phones |
 | `*.js` (root) | Loose scripts injected into the page: loading cover, the Valley map, parallax, snap, nav frost, keyboard support, watching.txt |
 | `tasks.json`, `watching.json` | Hand-edited data for DarylOS (public) |
 
