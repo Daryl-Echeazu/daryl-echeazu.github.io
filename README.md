@@ -70,6 +70,7 @@ cards in `stacks/index.html`. Commit all three.
 | `covers/` | Self-hosted cover art, so hovering a spine never waits on a third-party API |
 | `book/index.html` | The booking page. Hovering the timeline scrubs a day over the Chicago skyline; `CAL` at the top of its script takes the Cal.com username + event slug (empty = placeholder weekday hours, requests go out by email) |
 | `book/chicago.mp4`, `book/chicago-small.mp4` | That day: a real night-to-sunrise timelapse of the skyline (Pixabay 30643 / Pexels 3207511 by bk_advtravlr; both licences free, no attribution needed), fades trimmed, 24 fps. The morning plays forward through it and the evening plays back out; the hour→second map is `KEYS` in the page. 1080p with a keyframe every second for desktops, 720p for phones |
+| `book/glass.js` | Liquid glass for the card, hand-rolled in WebGL2 (no dependencies): samples the video into a texture, frosts and tints the body, and bends the skyline along a 30px rim with a specular edge. Redraws only on new video frames, scroll and resize. Without WebGL2 the CSS `backdrop-filter` card underneath stays; `/book/?flat` forces it for comparison. Knobs are `GLASS` at the top |
 | `*.js` (root) | Loose scripts injected into the page: loading cover, the Valley map, parallax, snap, nav frost, keyboard support, watching.txt |
 | `tasks.json`, `watching.json` | Hand-edited data for DarylOS (public) |
 
