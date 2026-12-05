@@ -23,10 +23,11 @@
     "void main(){ vec4 c = texture(s, uv) * .2270270270; vec2 d1 = dir * 1.3846153846, d2 = dir * 3.2307692308;\n" +
     "c += (texture(s, uv + d1) + texture(s, uv - d1)) * .3162162162; c += (texture(s, uv + d2) + texture(s, uv - d2)) * .0702702703; o = c; }";
   var GLASS_FS = "#version 300 es\nprecision highp float;\n" +
-    "uniform sampler2D vid, blr; uniform vec2 size, origin, voff, vscale; uniform float radius, rim, bend, tint, shade, viewH; uniform vec3 tintColor; uniform vec2 light;\n" +
+    "uniform sampler2D vid, blr, wd; uniform vec2 size, origin, voff, vscale; uniform float radius, rim, bend, tint, shade, viewH; uniform vec3 tintColor; uniform vec2 light;\n" +
     "in vec2 uv; out vec4 o;\n" +
     "float sd(vec2 p){ vec2 h = size*.5; vec2 q = abs(p-h)-h+radius; return min(max(q.x,q.y),0.)+length(max(q,0.))-radius; }\n" +
     "vec2 vuv(vec2 s){ return (s - voff) / vscale; }\n" +
+    "vec3 wideAt(vec2 u){ vec2 r = vec2(textureSize(wd, 0)); vec2 x = u*r - .5; vec2 f = fract(x); u = (floor(x) + f*f*(3.-2.*f) + .5)/r; return texture(wd, u).rgb; }\n" +
     "vec3 sat(vec3 c, float k){ float l = dot(c, vec3(.2126,.7152,.0722)); return mix(vec3(l), c, k); }\n" +
     "void main(){\n" +
     "  vec2 p = vec2(uv.x, 1.-uv.y) * size;\n" +                       // CSS px inside the card, y down
@@ -36,12 +37,14 @@
     "  float prof = t*t*t;\n" +                                        // the bevel: flat, then curving away
     "  vec2 disp = -n * bend * prof;\n" +                              // bend samples toward the centre: the rim magnifies
     "  vec2 s = origin + p;\n" +
-    "  vec3 sharp = texture(vid, vuv(s + disp)).rgb;\n" +
-    "  vec3 soft = sat(texture(blr, vuv(s + disp*.5)).rgb, 1.3);\n" +
-    "  float clear = smoothstep(.4, .95, t);\n" +
+    "  vec3 sharp = mix(vec3(.42), texture(vid, vuv(s + disp)).rgb, .78);\n" +   // the rim in the same tonal range as the body
+    "  vec3 wide = wideAt(vuv(s));\n" +
+    "  vec3 soft = mix(wide, texture(blr, vuv(s + disp*.5)).rgb, .3);\n" +   // mostly the broad field: one even pane
+    "  soft = sat(mix(vec3(.42), soft, .8), 1.2);\n" +                        // squeeze light and dark patches toward a mid tone
+    "  float clear = smoothstep(.35, .95, t) * .7;\n" +
     "  vec3 col = mix(soft, sharp, clear);\n" +
     "  if (shade > 0.) { float sh = mix(.1, .55, clamp(s.y / viewH / .4, 0., 1.)); col = mix(col, vec3(16.,17.,20.)/255., sh); }\n" +
-    "  col = mix(col, tintColor, tint * (1. - .6*clear));\n" +
+    "  col = mix(col, tintColor, tint * (1. - .5*clear));\n" +
     "  float ndl = dot(n, normalize(light)); float band = smoothstep(.5, 1., t);\n" +
     "  float spec = pow(max(ndl, 0.), 2.2) * band * .36 + pow(max(-ndl, 0.), 3.) * band * .10;\n" +
     "  float line = (1. - smoothstep(0., 1.5, abs(d + .9))) * .2;\n" +
@@ -73,7 +76,9 @@
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   var vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   var BW = 192, BH = 108;
+  var WW = 32, WH = 18;
   var vidTex = tex(), small = [tex(BW, BH), tex(BW, BH)], fbos = [fbo(small[0]), fbo(small[1])];
+  var wide = [tex(WW, WH), tex(WW, WH)], wfbos = [fbo(wide[0]), fbo(wide[1])];
   var dpr = Math.min(devicePixelRatio || 1, 2), haveFrame = false, pending = false;
 
   function uploadVideo() {
@@ -88,6 +93,14 @@
     for (var i = 0; i < 3; i++) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[1]); gl.bindTexture(gl.TEXTURE_2D, small[0]); gl.uniform2f(blur.u.dir, 1 / BW, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[0]); gl.bindTexture(gl.TEXTURE_2D, small[1]); gl.uniform2f(blur.u.dir, 0, 1 / BH); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    // then a much broader level for the body of the pane
+    gl.viewport(0, 0, WW, WH);
+    gl.useProgram(copy.p); gl.bindFramebuffer(gl.FRAMEBUFFER, wfbos[0]); gl.bindTexture(gl.TEXTURE_2D, small[0]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.useProgram(blur.p);
+    for (i = 0; i < 2; i++) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, wfbos[1]); gl.bindTexture(gl.TEXTURE_2D, wide[0]); gl.uniform2f(blur.u.dir, 1 / WW, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, wfbos[0]); gl.bindTexture(gl.TEXTURE_2D, wide[1]); gl.uniform2f(blur.u.dir, 0, 1 / WH); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     return true;
@@ -107,6 +120,7 @@
     gl.useProgram(glass.p); gl.bindVertexArray(vao);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, vidTex); gl.uniform1i(glass.u.vid, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, small[0]); gl.uniform1i(glass.u.blr, 1);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, wide[0]); gl.uniform1i(glass.u.wd, 2);
     gl.activeTexture(gl.TEXTURE0);
     gl.uniform2f(glass.u.size, w, h); gl.uniform2f(glass.u.origin, r.left - 1, r.top - 1);
     gl.uniform2f(glass.u.voff, ox, oy); gl.uniform2f(glass.u.vscale, dw, dh);
