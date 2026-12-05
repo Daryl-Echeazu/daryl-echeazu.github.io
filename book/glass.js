@@ -46,8 +46,8 @@
     "  if (shade > 0.) { float sh = mix(.1, .55, clamp(s.y / viewH / .4, 0., 1.)); col = mix(col, vec3(16.,17.,20.)/255., sh); }\n" +
     "  col = mix(col, tintColor, tint * (1. - .5*clear));\n" +
     "  float ndl = dot(n, normalize(light)); float band = smoothstep(.5, 1., t);\n" +
-    "  float spec = pow(max(ndl, 0.), 2.2) * band * .36 + pow(max(-ndl, 0.), 3.) * band * .10;\n" +
-    "  float line = (1. - smoothstep(0., 1.5, abs(d + .9))) * .2;\n" +
+    "  float spec = pow(max(ndl, 0.), 3.) * band * band * .07;\n" +
+    "  float line = (1. - smoothstep(0., 1.2, abs(d + .7))) * .09;\n" +
     "  col += spec + line;\n" +
     "  float a = 1. - smoothstep(-.6, .9, d);\n" +
     "  o = vec4(col, a);\n}";
