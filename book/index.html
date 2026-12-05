@@ -148,13 +148,7 @@
       background: linear-gradient(to bottom, rgba(16,17,20,.1), rgba(16,17,20,.55) 40%); }
     .card { z-index: 2; }
   }
-  /* ── Liquid glass (glass.js): the canvas paints the card, the CSS card is the fallback ── */
-  .lens { position: absolute; inset: -1px; z-index: 0; width: calc(100% + 2px); height: calc(100% + 2px); pointer-events: none;
-    opacity: 0; transition: opacity 1s ease; }
-  .sky.ready ~ .card .lens { opacity: 1; }
-  .glass .card { backdrop-filter: none; -webkit-backdrop-filter: none; border-color: transparent; }
-  .glass .pane { z-index: 1; }
-  @media (prefers-reduced-motion: reduce) { .sky { transition: none; } .lens { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .sky { transition: none; } }
 </style>
 </head>
 <body>
@@ -491,6 +485,5 @@
   refreshClock();
 })();
 </script>
-<script defer src="/book/glass.js"></script>
 </body>
 </html>
