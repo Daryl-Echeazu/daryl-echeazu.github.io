@@ -157,11 +157,12 @@ EXPERIENCE = [
 
 # ── Component logic: new methods and bindings ────────────────────────────────
 METHODS_ANCHOR = "  componentWillUnmount() {"
+METHODS_START = "  // [build.py] Helpers for URL routing,"
 METHODS = '''  // [build.py] Helpers for URL routing,
   // lazy gallery photos and the locally served shelf covers.
   // Real paths per tab; build.py writes about/index.html and
   // experience/index.html so each loads directly (GitHub Pages is static).
-  tabPath = { home: "/", meanwhile: "/about/", work: "/experience/" };
+  tabPath = { home: "/", meanwhile: "/about/", work: "/experience/", book: "/book/" };
   touchUI = typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(hover: none)").matches;
 
   // Gallery photos load only once the About tab is open, and only the one on
@@ -219,11 +220,10 @@ METHODS = '''  // [build.py] Helpers for URL routing,
 '''
 
 LOGIC = [
-    # Modifier-click (new tab/window) goes to the browser: the tab links are
-    # real hrefs now.
-    ('  setTab(tab, e) { if (e) e.preventDefault(); this.setState({ tab }); }',
-     '  setTab(tab, e) { if (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); } '
-     'this.setState({ tab }); if (tab === "meanwhile") this.warmShelves(); this.syncHash(tab); }'),
+    # "Book a time" sits in the nav as a tab, but it is its own page (/book/),
+    # not a section of the app: the link navigates like any other link.
+    ('tabDefs = [["meanwhile", "About"], ["work", "Experience"]]',
+     'tabDefs = [["meanwhile", "About"], ["work", "Experience"], ["book", "Book a time"]]'),
     # Open on the tab the URL names, so /about/ doesn't flash the home view.
     ('state = { tab: "home",', 'state = { tab: this.routeTab(),'),
     ('        go: (e) => this.setTab(id, e)\n      })),',
@@ -414,7 +414,32 @@ def apply(text, hero_uuid=None, hero_srcset=None, covers_dir=None, social_image=
             "rotWords = %s;" % json.dumps(ROT_WORDS, ensure_ascii=False))
     p.subs("hero", HERO)
     p.subs("experience", EXPERIENCE)
-    p.sub("methods", METHODS_ANCHOR, METHODS + METHODS_ANCHOR)
+    # The methods block is replaced whole when it has changed (or was ever
+    # duplicated by an older build), so editing METHODS stays idempotent.
+    if p.text.count(METHODS_START) == 1 and METHODS in p.text:
+        p.already.append("methods")
+    elif METHODS_START in p.text:
+        new, n = re.subn(re.escape(METHODS_START) + ".*?" + re.escape(METHODS_ANCHOR),
+                         lambda m: METHODS + METHODS_ANCHOR, p.text, count=1, flags=re.S)
+        if n:
+            p.text = new
+            p.applied.append("methods")
+        else:
+            p.problems.append("methods: block start found but not its end")
+    else:
+        p.sub("methods", METHODS_ANCHOR, METHODS + METHODS_ANCHOR)
+    # setTab, in two layers. Modifier-click (new tab/window) goes to the
+    # browser: the tab links are real hrefs now. Then the Book tab leaves the
+    # app: a plain click follows the href, and the keyboard walk (no event)
+    # goes there itself. Regex + done markers, since the second edit changes
+    # the text the first one produced.
+    p.resub("logic:setTab", re.escape('  setTab(tab, e) { if (e) e.preventDefault(); this.setState({ tab }); }'),
+            lambda m: '  setTab(tab, e) { if (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); } '
+                      'this.setState({ tab }); if (tab === "meanwhile") this.warmShelves(); this.syncHash(tab); }',
+            'e.metaKey || e.ctrlKey')
+    p.resub("logic:bookTab", re.escape('  setTab(tab, e) { if (e) { if (e.metaKey'),
+            lambda m: '  setTab(tab, e) { if (tab === "book") { if (!e) location.href = this.tabPath.book; return; } if (e) { if (e.metaKey',
+            'tab === "book"')
     p.subs("logic", LOGIC)
     p.subs("markup", MARKUP)
     # The window close control is a <span>; give it a role, focus and a name.
