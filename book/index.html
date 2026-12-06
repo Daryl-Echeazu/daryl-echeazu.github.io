@@ -241,6 +241,15 @@
   var sky = $("sky"), reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var visitorTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || TZ;
   var live = !!(CAL.username && CAL.eventTypeSlug);
+  // Does the event ask Daryl to approve each request? Read from Cal.com so
+  // the copy follows the "Requires confirmation" toggle on its own.
+  var approval = false;
+  if (live) fetch("https://api.cal.com/v2/event-types?username=" + encodeURIComponent(CAL.username) + "&eventSlug=" + encodeURIComponent(CAL.eventTypeSlug),
+    { headers: { "cal-api-version": "2024-06-14" } }).then(function (r) { return r.json(); }).then(function (j) {
+      var et = (j.data || []).filter(function (e) { return e.slug === CAL.eventTypeSlug; })[0], cp = et && et.confirmationPolicy;
+      approval = !!(cp && cp.disabled !== true);
+      $("fine").textContent = approval ? "Requests stay pending until Daryl accepts them; the invite follows." : "A calendar invite with the video link goes straight to your email.";
+    }).catch(function () {});
 
   // ── Time helpers, all in Chicago ──────────────────────────────────────
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -473,7 +482,9 @@
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
       if (!res.ok) throw res;
       slotCache = {};
-      done("Booked", when + ". The invite with the video link is on its way to " + email + ".");
+      var pending = approval || (res.j.data && res.j.data.status === "pending");
+      if (pending) done("Requested", when + ". It stays pending until Daryl accepts; the invite then goes to " + email + ".");
+      else done("Booked", when + ". The invite with the video link is on its way to " + email + ".");
     }).catch(function () { byMail(); });
   }
 
