@@ -199,13 +199,13 @@
     <div id="step-done" hidden>
       <div class="done">
         <div class="mark">✓</div>
-        <h2 id="d-title">Requested</h2>
+        <h2 id="d-title">Booked</h2>
         <p id="d-text"></p>
       </div>
     </div>
 
     <button type="button" class="cta" id="cta">Pick a time</button>
-    <p class="fine" id="fine">Requests stay pending until Daryl accepts them; the invite follows.</p>
+    <p class="fine" id="fine">A calendar invite with the video link goes straight to your email.</p>
   </div>
 
   <div class="pane right">
@@ -225,7 +225,7 @@
   // ── Settings ──────────────────────────────────────────────────────────
   // Put the Cal.com username and event slug here and the page switches from
   // placeholder working hours to live availability and real bookings.
-  var CAL = { username: "", eventTypeSlug: "", minutes: 30 };
+  var CAL = { username: "daryl-echeazu", eventTypeSlug: "30min", minutes: 30 };
   var TZ = "America/Chicago";
   var EMAIL = "darecheazu@uchicago.edu";
   var HOURS = [9, 17];                              // placeholder hours, Chicago
@@ -473,7 +473,7 @@
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
       if (!res.ok) throw res;
       slotCache = {};
-      done("Requested", when + ". It stays pending until Daryl accepts; the invite goes to " + email + ".");
+      done("Booked", when + ". The invite with the video link is on its way to " + email + ".");
     }).catch(function () { byMail(); });
   }
 
