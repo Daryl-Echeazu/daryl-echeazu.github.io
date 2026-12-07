@@ -980,6 +980,14 @@ def recompress_jpeg(raw, quality, max_edge=None):
 # app, which opens on the tab named by the path (content_patches routeTab).
 # Root-relative URLs come from a <base href="/"> in both heads.
 ROUTES = [("about", "About"), ("experience", "Experience")]
+# What a link to each route unfurls as. The home card stays the site's own.
+ROUTE_DESC = {
+    "about": "Daryl Echeazu: CS + Math at UChicago, building Gemini Enterprise Agents at "
+             "Google Cloud. A Roblox MMO at sixteen, Yosemite when he can get there, "
+             "The Stacks, and anime one episode at a time.",
+    "experience": "Daryl Echeazu's selected work: Google Cloud, Apple, Oracle Trading, "
+                  "Scale AI, Texas A&M and Answer AI.",
+}
 BASE_TAG = '<base href="/">'
 DARK_META_OUTER = '<meta name="darkreader-lock">\n  <meta name="color-scheme" content="dark">'
 # Pages that are their own files, not this app: listed in the sitemap only.
@@ -1583,7 +1591,19 @@ def main():
     for slug, label in ROUTES:
         page = html
         url = "%s/%s/" % (SITE_URL, slug)
-        for frm, to in (('<title>Daryl Echeazu</title>', '<title>%s · Daryl Echeazu</title>' % label),):
+        title = "%s · Daryl Echeazu" % label
+        swaps = [('<title>Daryl Echeazu</title>', '<title>%s</title>' % title)]
+        # The outer head only (the template's copies are \"-escaped, so the
+        # plain-quoted forms never match them): the card for a link to this
+        # page names the page, not just the site.
+        for attr, prop in (("property", "og:title"), ("name", "twitter:title")):
+            swaps.append(('<meta %s="%s" content="%s">' % (attr, prop, SOCIAL_TITLE),
+                          '<meta %s="%s" content="%s">' % (attr, prop, title)))
+        for attr, prop in (("name", "description"), ("property", "og:description"), ("name", "twitter:description")):
+            if slug in ROUTE_DESC:
+                swaps.append(('<meta %s="%s" content="%s">' % (attr, prop, SOCIAL_DESC),
+                              '<meta %s="%s" content="%s">' % (attr, prop, ROUTE_DESC[slug])))
+        for frm, to in swaps:
             page = page.replace(frm, to, 1)
         for q in ('"', '\\"'):
             page = page.replace('rel=%scanonical%s href=%s%s/%s' % (q, q, q, SITE_URL, q),

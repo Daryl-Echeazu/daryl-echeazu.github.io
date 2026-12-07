@@ -77,6 +77,9 @@
     .nav .tabs { gap: 14px; }
     .nav > span:last-child { display: none; }
   }
+  /* Four tabs plus the name don't fit a phone in one row: "Stacks" and
+     "Book" there, the full labels from 481px up. */
+  @media (max-width: 480px) { .nav .full { display: none; } }
   @media (max-width: 400px) {
     .nav { padding-left: 12px; padding-right: 12px; }
     .nav .tabs { gap: 6px; }
@@ -150,8 +153,8 @@
   <span class="tabs">
     <a href="/about/">About</a>
     <a href="/experience/">Experience</a>
-    <a class="here" href="/stacks/" aria-current="page">The Stacks</a>
-    <a href="/book/">Book a time</a>
+    <a class="here" href="/stacks/" aria-current="page"><span class="full">The </span>Stacks</a>
+    <a href="/book/">Book<span class="full"> a time</span></a>
   </span>
   <span></span>
 </nav>
